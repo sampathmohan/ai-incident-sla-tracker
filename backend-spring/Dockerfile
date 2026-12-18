@@ -15,5 +15,5 @@ WORKDIR /app
 
 COPY --from=builder /app/target/*.jar app.jar
 
-EXPOSE 8080
-ENTRYPOINT ["sh", "-c", "java -Dserver.port=${PORT:-8080} -jar app.jar"]
+EXPOSE 10000
+CMD sh -c 'java -Dserver.port=${PORT:-10000} ${SPRING_DATA_MONGODB_URI:+-Dspring.mongodb.uri="$SPRING_DATA_MONGODB_URI"} -jar app.jar'
