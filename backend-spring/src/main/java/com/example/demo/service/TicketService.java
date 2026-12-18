@@ -4,6 +4,7 @@ import com.example.demo.model.Engineer;
 import com.example.demo.model.Ticket;
 import com.example.demo.repository.EngineerRepository;
 import com.example.demo.repository.TicketRepository;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
@@ -19,6 +20,9 @@ public class TicketService {
     private final EngineerRepository engineerRepository;
     private final RestTemplate restTemplate = new RestTemplate();
 
+    @Value("${ai.service.url:http://localhost:8000}")
+    private String aiServiceUrl = "http://localhost:8000";
+
     public TicketService(TicketRepository ticketRepository, EngineerRepository engineerRepository) {
         this.ticketRepository = ticketRepository;
         this.engineerRepository = engineerRepository;
@@ -33,9 +37,11 @@ public class TicketService {
                 "reassignment_count", 0
             );
 
+            String predictUrl = (aiServiceUrl != null ? aiServiceUrl.replaceAll("/+$", "") : "http://localhost:8000")
+                    + "/predict";
             @SuppressWarnings("unchecked")
             Map<String, Object> aiResponse = restTemplate.postForObject(
-                "http://localhost:8000/predict", aiRequest, Map.class
+                predictUrl, aiRequest, Map.class
             );
 
             if (aiResponse != null) {

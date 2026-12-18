@@ -1,4 +1,6 @@
-const API_BASE = 'http://localhost:8080/api';
+const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080').replace(/\/+$/, '');
+const API_BASE = `${API_ORIGIN}/api`;
+const AI_ORIGIN = (import.meta.env.VITE_AI_SERVICE_URL || 'http://localhost:8000').replace(/\/+$/, '');
 const STORAGE_KEY = 'aegis_ops_auth';
 
 export function getStoredAuth() {
@@ -108,14 +110,19 @@ export async function probeServices() {
     springUp = false;
   }
 
-  try {
-    await fetch('http://localhost:8000/openapi.json', {
-      method: 'GET',
-      mode: 'no-cors',
-    });
-    mlUp = true;
-  } catch {
-    mlUp = false;
+  const shouldProbeAi = Boolean(import.meta.env.VITE_AI_SERVICE_URL) || API_ORIGIN.includes('localhost');
+  if (shouldProbeAi) {
+    try {
+      await fetch(`${AI_ORIGIN}/openapi.json`, {
+        method: 'GET',
+        mode: 'no-cors',
+      });
+      mlUp = true;
+    } catch {
+      mlUp = false;
+    }
+  } else {
+    mlUp = springUp;
   }
 
   return {
