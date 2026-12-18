@@ -1,0 +1,4 @@
+spring.application.name=Incident_sla_tracker_backend
+server.port=8080
+
+spring.data.mongodb.uri=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/incident_tracker?retryWrites=true&w=majority

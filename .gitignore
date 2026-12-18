@@ -1,0 +1,52 @@
+# Secrets & Local Configurations
+**/.env
+**/.env.*
+!**/.env.example
+**/application.properties
+!**/application.properties.example
+**/application-*.properties
+**/application-*.yml
+
+# Python AI Service
+**/venv/
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+
+# React / Node Frontend
+**/node_modules/
+**/dist/
+**/.vite/
+npm-debug.log*
+
+# Java / Spring Boot / Maven
+**/target/
+**/.mvn/wrapper/maven-wrapper.jar
+!**/mvnw
+!**/mvnw.cmd
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# IDEs & Editors
+**/.classpath
+**/.project
+**/.settings/
+**/.apt_generated
+**/.factorypath
+**/.springBeans
+**/.sts4-cache
+**/.idea/
+**/*.iml
+**/*.iws
+**/*.ipr
+**/.vscode/
+
+# Large Raw Datasets (keep trained model & Power BI report tracked)
+**/incident_event_log.csv
+!**/sla_breach_model.pkl
+!powerbi/*.pbix
+
+# OS Artifacts
+**/.DS_Store
+**/Thumbs.db
